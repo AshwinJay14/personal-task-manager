@@ -1,0 +1,110 @@
+[
+  {
+    "id": "task-1",
+    "title": "Finish React coursework",
+    "description": "Build, test and deploy the task manager app.",
+    "category": "University",
+    "priority": "high",
+    "status": "in-progress",
+    "dueDate": "2027-01-07"
+  },
+  {
+    "id": "task-2",
+    "title": "Revise for database exam",
+    "description": "Go over normalisation, joins and transactions.",
+    "category": "University",
+    "priority": "high",
+    "status": "todo",
+    "dueDate": "2027-01-14"
+  },
+  {
+    "id": "task-3",
+    "title": "Return library books",
+    "description": "Two books are due back at the campus library.",
+    "category": "University",
+    "priority": "medium",
+    "status": "todo",
+    "dueDate": "2027-01-08"
+  },
+  {
+    "id": "task-4",
+    "title": "Weekly food shop",
+    "description": "Buy fruit, vegetables, rice and milk.",
+    "category": "Home",
+    "priority": "medium",
+    "status": "todo",
+    "dueDate": "2027-01-03"
+  },
+  {
+    "id": "task-5",
+    "title": "Pay phone bill",
+    "description": "Check the amount before paying.",
+    "category": "Finance",
+    "priority": "high",
+    "status": "done",
+    "dueDate": "2026-12-28"
+  },
+  {
+    "id": "task-6",
+    "title": "Book dentist appointment",
+    "description": "Ask for a morning appointment.",
+    "category": "Health",
+    "priority": "medium",
+    "status": "todo",
+    "dueDate": "2027-01-11"
+  },
+  {
+    "id": "task-7",
+    "title": "Go for a 5 km run",
+    "description": "Follow the route around the park.",
+    "category": "Health",
+    "priority": "low",
+    "status": "done",
+    "dueDate": "2026-12-27"
+  },
+  {
+    "id": "task-8",
+    "title": "Update CV",
+    "description": "Add recent projects and skills.",
+    "category": "Work",
+    "priority": "medium",
+    "status": "in-progress",
+    "dueDate": "2027-01-18"
+  },
+  {
+    "id": "task-9",
+    "title": "Apply for summer internships",
+    "description": "Shortlist five companies and check their deadlines.",
+    "category": "Work",
+    "priority": "high",
+    "status": "todo",
+    "dueDate": "2027-01-25"
+  },
+  {
+    "id": "task-10",
+    "title": "Clean the kitchen",
+    "description": "Wipe the surfaces and clear out the fridge.",
+    "category": "Home",
+    "priority": "low",
+    "status": "todo",
+    "dueDate": "2027-01-02"
+  },
+  {
+    "id": "task-11",
+    "title": "Plan monthly budget",
+    "description": "Compare last month's spending with this month's plan.",
+    "category": "Finance",
+    "priority": "medium",
+    "status": "in-progress",
+    "dueDate": "2027-01-05"
+  },
+  {
+    "id": "task-12",
+    "title": "Call a friend",
+    "description": "Catch up and arrange to meet.",
+    "category": "Personal",
+    "priority": "low",
+    "status": "todo",
+    "dueDate": "2027-01-04"
+  }
+]
