@@ -1,0 +1,27 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #f9fafb;
+}
+
+a {
+  color: #1d4ed8;
+}
+
+.site-header {
+  padding: 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
