@@ -10,3 +10,7 @@ npm run dev
 ```
 
 Then open the address shown in the terminal.
+
+## Live site
+
+https://ashwinjay14.github.io/personal-task-manager/
