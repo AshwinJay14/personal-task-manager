@@ -5,8 +5,9 @@ export function Layout() {
   return (
     <>
       <header className="site-header">
-        <nav aria-label="Main">
+        <nav className="site-nav" aria-label="Main">
           <Link to="/">Personal Task Manager</Link>
+          <Link to="/tasks">Tasks</Link>
         </nav>
       </header>
       <main className="page">

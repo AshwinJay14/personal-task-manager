@@ -25,3 +25,48 @@ a {
   margin: 0 auto;
   padding: 1rem;
 }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-card {
+  height: 100%;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.task-card h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.task-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.task-details dt {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.task-details dd {
+  margin: 0;
+  font-weight: 600;
+}
