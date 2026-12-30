@@ -1,11 +1,11 @@
-import { Link } from 'react-router'
+import { ButtonLink } from '../components/ButtonLink'
 
 export function NotFoundPage() {
   return (
     <>
       <h1>Page not found</h1>
       <p>Sorry, that page does not exist.</p>
-      <Link to="/">Go back home</Link>
+      <ButtonLink to="/">Go back home</ButtonLink>
     </>
   )
 }
