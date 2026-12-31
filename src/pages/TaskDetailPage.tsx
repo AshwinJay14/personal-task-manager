@@ -1,4 +1,5 @@
 import { ButtonLink } from '../components/ButtonLink'
+import { DeleteTaskButton } from '../components/DeleteTaskButton'
 import { TaskFacts } from '../components/TaskFacts'
 import { TaskLoader } from '../components/TaskLoader'
 
@@ -12,6 +13,7 @@ export function TaskDetailPage() {
           <TaskFacts task={task} />
           <div className="actions">
             <ButtonLink to={`/tasks/${task.id}/edit`}>Edit task</ButtonLink>
+            <DeleteTaskButton task={task} />
             <ButtonLink to="/tasks" variant="secondary">
               Back to tasks
             </ButtonLink>

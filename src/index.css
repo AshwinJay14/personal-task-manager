@@ -188,6 +188,15 @@ a {
   background: #eff6ff;
 }
 
+.button-danger {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.button-danger:hover {
+  background: #991b1b;
+}
+
 .button:disabled {
   color: #4b5563;
   background: #e5e7eb;
@@ -214,4 +223,20 @@ a {
   color: #166534;
   background: #dcfce7;
   border-radius: 0.375rem;
+}
+
+.dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  color: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.dialog::backdrop {
+  background: rgb(17 24 39 / 60%);
+}
+
+.dialog h2 {
+  margin-top: 0;
 }

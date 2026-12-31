@@ -49,3 +49,13 @@ export async function updateTask(id: string, values: TaskFormValues): Promise<Ta
   savedTasks = tasks.map((task) => (task.id === id ? updatedTask : task))
   return updatedTask
 }
+
+export async function deleteTask(id: string): Promise<void> {
+  await simulateSaveDelay()
+  const tasks = await getTasks()
+  if (!tasks.some((task) => task.id === id)) {
+    throw new Error(`Could not delete task ${id} because it does not exist`)
+  }
+
+  savedTasks = tasks.filter((task) => task.id !== id)
+}
