@@ -1,52 +1,23 @@
-import { useParams } from 'react-router'
-import { Button } from '../components/Button'
 import { ButtonLink } from '../components/ButtonLink'
-import { StatusMessage } from '../components/StatusMessage'
 import { TaskFacts } from '../components/TaskFacts'
-import { useTasks } from '../hooks/useTasks'
+import { TaskLoader } from '../components/TaskLoader'
 
 export function TaskDetailPage() {
-  // The name matches ":taskId" in the route, so /tasks/task-1 gives "task-1".
-  const { taskId } = useParams()
-  const { state, retry } = useTasks()
-
-  if (state.status === 'loading') {
-    return <StatusMessage kind="loading" message="Loading task…" />
-  }
-
-  if (state.status === 'error') {
-    return (
-      <StatusMessage
-        kind="error"
-        message="Sorry, this task could not be loaded."
-        action={<Button onClick={retry}>Try again</Button>}
-      />
-    )
-  }
-
-  const task = state.tasks.find((item) => item.id === taskId)
-
-  if (!task) {
-    return (
-      <>
-        <h1>Task not found</h1>
-        <StatusMessage
-          kind="empty"
-          message="This task does not exist or has been deleted."
-          action={<ButtonLink to="/tasks">Back to tasks</ButtonLink>}
-        />
-      </>
-    )
-  }
-
   return (
-    <article>
-      <h1>{task.title}</h1>
-      {task.description && <p>{task.description}</p>}
-      <TaskFacts task={task} />
-      <p>
-        <ButtonLink to="/tasks">Back to tasks</ButtonLink>
-      </p>
-    </article>
+    <TaskLoader>
+      {(task) => (
+        <article>
+          <h1>{task.title}</h1>
+          {task.description && <p>{task.description}</p>}
+          <TaskFacts task={task} />
+          <div className="actions">
+            <ButtonLink to={`/tasks/${task.id}/edit`}>Edit task</ButtonLink>
+            <ButtonLink to="/tasks" variant="secondary">
+              Back to tasks
+            </ButtonLink>
+          </div>
+        </article>
+      )}
+    </TaskLoader>
   )
 }

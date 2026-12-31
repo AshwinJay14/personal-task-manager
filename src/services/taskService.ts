@@ -37,3 +37,15 @@ export async function createTask(values: TaskFormValues): Promise<Task> {
   savedTasks = [...tasks, task]
   return task
 }
+
+export async function updateTask(id: string, values: TaskFormValues): Promise<Task> {
+  await simulateSaveDelay()
+  const tasks = await getTasks()
+  if (!tasks.some((task) => task.id === id)) {
+    throw new Error(`Could not update task ${id} because it does not exist`)
+  }
+
+  const updatedTask: Task = { id, ...values }
+  savedTasks = tasks.map((task) => (task.id === id ? updatedTask : task))
+  return updatedTask
+}

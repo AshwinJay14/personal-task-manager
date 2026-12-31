@@ -22,7 +22,7 @@ export function TaskForm({ initialValues, submitLabel, cancelTo, onSubmit }: Tas
   const [isSaving, setIsSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
 
-  const errors = validateTask(values)
+  const errors = validateTask(values, initialValues.dueDate)
   const isValid = Object.keys(errors).length === 0
 
   function update(changes: Partial<TaskFormValues>) {
@@ -110,7 +110,9 @@ export function TaskForm({ initialValues, submitLabel, cancelTo, onSubmit }: Tas
         <Button type="submit" disabled={!isValid || isSaving}>
           {isSaving ? 'Saving…' : submitLabel}
         </Button>
-        <ButtonLink to={cancelTo}>Cancel</ButtonLink>
+        <ButtonLink to={cancelTo} variant="secondary">
+          Cancel
+        </ButtonLink>
       </div>
     </form>
   )

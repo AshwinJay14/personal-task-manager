@@ -179,6 +179,15 @@ a {
   color: #b91c1c;
 }
 
+.button-secondary {
+  color: #1d4ed8;
+  background: #ffffff;
+}
+
+.button-secondary:hover {
+  background: #eff6ff;
+}
+
 .button:disabled {
   color: #4b5563;
   background: #e5e7eb;
@@ -194,6 +203,7 @@ a {
 
 .actions {
   display: flex;
+  margin-top: 1rem;
   flex-wrap: wrap;
   gap: 0.75rem;
 }

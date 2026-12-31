@@ -7,7 +7,7 @@ export const DESCRIPTION_MAX = 200
 export type TaskFormErrors = Partial<Record<keyof TaskFormValues, string>>
 
 /** Today's date as YYYY-MM-DD in the user's own time zone */
-export function getToday() {
+function getToday() {
   const now = new Date()
   const month = String(now.getMonth() + 1).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
@@ -27,13 +27,14 @@ function validateDescription(description: string) {
   }
 }
 
-function validateDueDate(dueDate: string, today: string) {
+function validateDueDate(dueDate: string, originalDueDate: string) {
   if (!dueDate) return 'Choose a due date.'
-  if (dueDate < today) return 'Due date cannot be in the past.'
+  // An overdue task can keep its old date, so it can still be edited.
+  if (dueDate < getToday() && dueDate !== originalDueDate) return 'Due date cannot be in the past.'
 }
 
 /** Returns one message per invalid field, or an empty object if all is well */
-export function validateTask(values: TaskFormValues, today = getToday()): TaskFormErrors {
+export function validateTask(values: TaskFormValues, originalDueDate = ''): TaskFormErrors {
   const errors: TaskFormErrors = {}
 
   const title = validateTitle(values.title)
@@ -42,7 +43,7 @@ export function validateTask(values: TaskFormValues, today = getToday()): TaskFo
   const description = validateDescription(values.description)
   if (description) errors.description = description
 
-  const dueDate = validateDueDate(values.dueDate, today)
+  const dueDate = validateDueDate(values.dueDate, originalDueDate)
   if (dueDate) errors.dueDate = dueDate
 
   return errors
