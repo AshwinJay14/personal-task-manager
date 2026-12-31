@@ -24,6 +24,8 @@ a {
   max-width: 64rem;
   margin: 0 auto;
   padding: 1rem;
+  /* Stops long words typed by the user from causing sideways scrolling */
+  overflow-wrap: anywhere;
 }
 
 .site-nav {
@@ -156,7 +158,8 @@ a {
 }
 
 .field input,
-.field select {
+.field select,
+.field textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem;
@@ -164,5 +167,41 @@ a {
   color: inherit;
   background: #ffffff;
   border: 1px solid #6b7280;
+  border-radius: 0.375rem;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.field-error {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.button:disabled {
+  color: #4b5563;
+  background: #e5e7eb;
+  border-color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.task-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: #166534;
+  background: #dcfce7;
   border-radius: 0.375rem;
 }

@@ -1,4 +1,5 @@
 import { Button } from '../components/Button'
+import { ButtonLink } from '../components/ButtonLink'
 import { StatusMessage } from '../components/StatusMessage'
 import { TaskBrowser } from '../components/TaskBrowser'
 import { useTasks } from '../hooks/useTasks'
@@ -23,7 +24,11 @@ export function TaskListPage() {
       )}
 
       {state.status === 'success' && state.tasks.length === 0 && (
-        <StatusMessage kind="empty" message="You have no tasks yet." />
+        <StatusMessage
+          kind="empty"
+          message="You have no tasks yet."
+          action={<ButtonLink to="/tasks/new">Add your first task</ButtonLink>}
+        />
       )}
 
       {state.status === 'success' && state.tasks.length > 0 && (

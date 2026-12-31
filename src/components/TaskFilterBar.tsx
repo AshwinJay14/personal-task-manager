@@ -1,20 +1,17 @@
 import type { TaskPriority, TaskStatus } from '../types/task'
 import type { SortOption, TaskFilters } from '../utils/filterTasks'
-import { priorityLabels, statusLabels } from '../utils/taskFormat'
-import { SelectField, type SelectOption } from './SelectField'
+import { priorityOptions, statusOptions, type SelectOption } from '../utils/taskOptions'
+import { SelectField } from './SelectField'
+import { TextField } from './TextField'
 
-const priorityOptions: SelectOption<TaskPriority | 'all'>[] = [
+const priorityFilterOptions: SelectOption<TaskPriority | 'all'>[] = [
   { value: 'all', label: 'All priorities' },
-  { value: 'high', label: priorityLabels.high },
-  { value: 'medium', label: priorityLabels.medium },
-  { value: 'low', label: priorityLabels.low },
+  ...priorityOptions,
 ]
 
-const statusOptions: SelectOption<TaskStatus | 'all'>[] = [
+const statusFilterOptions: SelectOption<TaskStatus | 'all'>[] = [
   { value: 'all', label: 'All statuses' },
-  { value: 'todo', label: statusLabels.todo },
-  { value: 'in-progress', label: statusLabels['in-progress'] },
-  { value: 'done', label: statusLabels.done },
+  ...statusOptions,
 ]
 
 const sortOptions: SelectOption<SortOption>[] = [
@@ -38,15 +35,12 @@ export function TaskFilterBar({ filters, categories, onChange }: TaskFilterBarPr
 
   return (
     <search className="filter-bar">
-      <div className="field">
-        <label htmlFor="task-search">Search tasks</label>
-        <input
-          id="task-search"
-          type="search"
-          value={filters.search}
-          onChange={(event) => onChange({ ...filters, search: event.target.value })}
-        />
-      </div>
+      <TextField
+        label="Search tasks"
+        type="search"
+        value={filters.search}
+        onChange={(search) => onChange({ ...filters, search })}
+      />
       <SelectField
         label="Category"
         value={filters.category}
@@ -56,13 +50,13 @@ export function TaskFilterBar({ filters, categories, onChange }: TaskFilterBarPr
       <SelectField
         label="Priority"
         value={filters.priority}
-        options={priorityOptions}
+        options={priorityFilterOptions}
         onChange={(priority) => onChange({ ...filters, priority })}
       />
       <SelectField
         label="Status"
         value={filters.status}
-        options={statusOptions}
+        options={statusFilterOptions}
         onChange={(status) => onChange({ ...filters, status })}
       />
       <SelectField

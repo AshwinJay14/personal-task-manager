@@ -42,7 +42,7 @@ export function TaskDetailPage() {
   return (
     <article>
       <h1>{task.title}</h1>
-      <p>{task.description}</p>
+      {task.description && <p>{task.description}</p>}
       <TaskFacts task={task} />
       <p>
         <ButtonLink to="/tasks">Back to tasks</ButtonLink>

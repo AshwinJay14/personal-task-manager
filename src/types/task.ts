@@ -12,3 +12,6 @@ export interface Task {
   /** Date in YYYY-MM-DD format */
   dueDate: string
 }
+
+/** The parts of a task that the user fills in */
+export type TaskFormValues = Omit<Task, 'id'>

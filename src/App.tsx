@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
+import { CreateTaskPage } from './pages/CreateTaskPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { TaskDetailPage } from './pages/TaskDetailPage'
@@ -12,6 +13,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="tasks" element={<TaskListPage />} />
+          <Route path="tasks/new" element={<CreateTaskPage />} />
           <Route path="tasks/:taskId" element={<TaskDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

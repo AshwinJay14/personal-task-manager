@@ -1,9 +1,5 @@
 import { useId } from 'react'
-
-export interface SelectOption<Value extends string> {
-  value: Value
-  label: string
-}
+import type { SelectOption } from '../utils/taskOptions'
 
 interface SelectFieldProps<Value extends string> {
   label: string

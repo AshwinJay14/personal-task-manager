@@ -12,7 +12,7 @@ export function TaskCard({ task }: TaskCardProps) {
       <h2>
         <Link to={`/tasks/${task.id}`}>{task.title}</Link>
       </h2>
-      <p>{task.description}</p>
+      {task.description && <p>{task.description}</p>}
       <TaskFacts task={task} />
     </article>
   )

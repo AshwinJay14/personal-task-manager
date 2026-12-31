@@ -2,12 +2,14 @@ import type { ReactNode } from 'react'
 
 interface ButtonProps {
   children: ReactNode
-  onClick: () => void
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  onClick?: () => void
 }
 
-export function Button({ children, onClick }: ButtonProps) {
+export function Button({ children, type = 'button', disabled = false, onClick }: ButtonProps) {
   return (
-    <button type="button" className="button" onClick={onClick}>
+    <button type={type} className="button" disabled={disabled} onClick={onClick}>
       {children}
     </button>
   )
