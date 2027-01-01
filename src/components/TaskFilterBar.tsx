@@ -34,7 +34,7 @@ export function TaskFilterBar({ filters, categories, onChange }: TaskFilterBarPr
   ]
 
   return (
-    <search className="filter-bar">
+    <search className="filter-bar" aria-label="Filter tasks">
       <TextField
         label="Search tasks"
         type="search"

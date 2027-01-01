@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router'
+import { PageHeading } from '../components/PageHeading'
 import { TaskForm } from '../components/TaskForm'
 import { TaskLoader } from '../components/TaskLoader'
 import { updateTask } from '../services/taskService'
@@ -16,7 +17,7 @@ export function EditTaskPage() {
     <TaskLoader>
       {({ id, ...currentValues }) => (
         <>
-          <h1>Edit task</h1>
+          <PageHeading>Edit task</PageHeading>
           <TaskForm
             initialValues={currentValues}
             submitLabel="Save changes"

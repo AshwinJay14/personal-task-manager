@@ -1,5 +1,6 @@
 import { Button } from '../components/Button'
 import { ButtonLink } from '../components/ButtonLink'
+import { PageHeading } from '../components/PageHeading'
 import { StatusMessage } from '../components/StatusMessage'
 import { TaskBrowser } from '../components/TaskBrowser'
 import { useTasks } from '../hooks/useTasks'
@@ -9,7 +10,7 @@ export function TaskListPage() {
 
   return (
     <>
-      <h1>Tasks</h1>
+      <PageHeading>Tasks</PageHeading>
 
       {state.status === 'loading' && (
         <StatusMessage kind="loading" message="Loading tasks…" />

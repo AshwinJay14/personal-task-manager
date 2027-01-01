@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router'
 import { LoginForm } from '../components/LoginForm'
+import { PageHeading } from '../components/PageHeading'
 import { demoAccount } from '../services/authService'
 import { useAuthStore } from '../stores/authStore'
 
@@ -15,7 +16,7 @@ export function LoginPage() {
 
   return (
     <>
-      <h1>Log in</h1>
+      <PageHeading>Log in</PageHeading>
       <p>
         This is a demo, so use the email <strong>{demoAccount.email}</strong> and the password{' '}
         <strong>{demoAccount.password}</strong>. Please do not enter a real password.

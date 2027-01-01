@@ -1,4 +1,5 @@
-import { Link, Outlet, useLocation, useNavigate } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuthStore } from '../stores/authStore'
 import { useFilterStore } from '../stores/filterStore'
 import { Button } from './Button'
@@ -8,6 +9,18 @@ export function Layout() {
   // Pages can send a short message to the next page when they navigate.
   const location = useLocation()
   const notice: string | undefined = location.state?.notice
+
+  const mainRef = useRef<HTMLElement>(null)
+  const previousPath = useRef(location.pathname)
+
+  // The browser does not reload between pages, so without this the keyboard
+  // focus and scroll position would be left where they were on the last page.
+  useEffect(() => {
+    if (previousPath.current === location.pathname) return
+    previousPath.current = location.pathname
+    window.scrollTo(0, 0)
+    mainRef.current?.focus({ preventScroll: true })
+  }, [location.pathname])
 
   const navigate = useNavigate()
   const session = useAuthStore((store) => store.session)
@@ -22,6 +35,10 @@ export function Layout() {
 
   return (
     <>
+      {/* A button, because HashRouter would read a "#main" link as a page. */}
+      <button type="button" className="skip-button" onClick={() => mainRef.current?.focus()}>
+        Skip to main content
+      </button>
       <header className="site-header">
         <nav className="site-nav" aria-label="Main">
           <Link to="/" className="site-name">
@@ -29,18 +46,22 @@ export function Layout() {
           </Link>
           {session ? (
             <>
-              <Link to="/tasks">Tasks</Link>
-              <Link to="/tasks/new">Add task</Link>
+              {/* NavLink adds aria-current="page" to the link for this page. */}
+              <NavLink to="/tasks" end>
+                Tasks
+              </NavLink>
+              <NavLink to="/tasks/new">Add task</NavLink>
               <Button variant="secondary" onClick={handleLogout}>
                 Log out
               </Button>
             </>
           ) : (
-            <Link to="/login">Log in</Link>
+            <NavLink to="/login">Log in</NavLink>
           )}
         </nav>
       </header>
-      <main className="page">
+      {/* tabIndex -1 lets code move focus here without adding a Tab stop. */}
+      <main ref={mainRef} className="page" tabIndex={-1}>
         <div role="status">{notice && <p className="notice">{notice}</p>}</div>
         <Outlet />
       </main>

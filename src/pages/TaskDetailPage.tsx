@@ -1,5 +1,6 @@
 import { ButtonLink } from '../components/ButtonLink'
 import { DeleteTaskButton } from '../components/DeleteTaskButton'
+import { PageHeading } from '../components/PageHeading'
 import { TaskFacts } from '../components/TaskFacts'
 import { TaskLoader } from '../components/TaskLoader'
 
@@ -8,7 +9,7 @@ export function TaskDetailPage() {
     <TaskLoader>
       {(task) => (
         <article>
-          <h1>{task.title}</h1>
+          <PageHeading>{task.title}</PageHeading>
           {task.description && <p>{task.description}</p>}
           <TaskFacts task={task} />
           <div className="actions">

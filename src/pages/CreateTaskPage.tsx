@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router'
+import { PageHeading } from '../components/PageHeading'
 import { TaskForm } from '../components/TaskForm'
 import { createTask } from '../services/taskService'
 import type { TaskFormValues } from '../types/task'
@@ -23,7 +24,7 @@ export function CreateTaskPage() {
 
   return (
     <>
-      <h1>Add a task</h1>
+      <PageHeading>Add a task</PageHeading>
       <TaskForm
         initialValues={emptyTask}
         submitLabel="Add task"

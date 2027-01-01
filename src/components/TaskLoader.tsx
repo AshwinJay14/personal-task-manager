@@ -4,6 +4,7 @@ import { useTasks } from '../hooks/useTasks'
 import type { Task } from '../types/task'
 import { Button } from './Button'
 import { ButtonLink } from './ButtonLink'
+import { PageHeading } from './PageHeading'
 import { StatusMessage } from './StatusMessage'
 
 interface TaskLoaderProps {
@@ -37,7 +38,7 @@ export function TaskLoader({ children }: TaskLoaderProps) {
   if (!task) {
     return (
       <>
-        <h1>Task not found</h1>
+        <PageHeading>Task not found</PageHeading>
         <StatusMessage
           kind="empty"
           message="This task does not exist or has been deleted."
