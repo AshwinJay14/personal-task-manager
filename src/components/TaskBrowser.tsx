@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useFilterStore } from '../stores/filterStore'
 import type { Task } from '../types/task'
-import { defaultFilters, filterTasks } from '../utils/filterTasks'
+import { filterTasks } from '../utils/filterTasks'
 import { Button } from './Button'
 import { StatusMessage } from './StatusMessage'
 import { TaskCard } from './TaskCard'
@@ -11,7 +11,7 @@ interface TaskBrowserProps {
 }
 
 export function TaskBrowser({ tasks }: TaskBrowserProps) {
-  const [filters, setFilters] = useState(defaultFilters)
+  const { filters, setFilters, clearFilters } = useFilterStore()
 
   // These are worked out from the tasks and filters, so they need no state.
   const visibleTasks = filterTasks(tasks, filters)
@@ -29,7 +29,7 @@ export function TaskBrowser({ tasks }: TaskBrowserProps) {
         <StatusMessage
           kind="empty"
           message="No tasks match your search and filters."
-          action={<Button onClick={() => setFilters(defaultFilters)}>Clear filters</Button>}
+          action={<Button onClick={clearFilters}>Clear filters</Button>}
         />
       ) : (
         <ul className="task-list">
