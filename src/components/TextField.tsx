@@ -5,8 +5,10 @@ interface TextFieldProps {
   value: string
   onChange: (value: string) => void
   onBlur?: () => void
-  type?: 'text' | 'search' | 'date' | 'textarea'
+  type?: 'text' | 'email' | 'password' | 'search' | 'date' | 'textarea'
   required?: boolean
+  /** Tells browsers and password managers what to fill in */
+  autoComplete?: string
   error?: string
 }
 
@@ -17,6 +19,7 @@ export function TextField({
   onBlur,
   type = 'text',
   required = false,
+  autoComplete,
   error,
 }: TextFieldProps) {
   const id = useId()
@@ -26,6 +29,7 @@ export function TextField({
     id,
     value,
     onBlur,
+    autoComplete,
     'aria-required': required,
     'aria-invalid': Boolean(error),
     // Links the message to the input so screen readers read them together.

@@ -55,7 +55,7 @@ export function TaskForm({ initialValues, submitLabel, cancelTo, onSubmit }: Tas
 
   // An error only appears once the user has left that field.
   return (
-    <form className="task-form" onSubmit={handleSubmit} noValidate>
+    <form className="form" onSubmit={handleSubmit} noValidate>
       <TextField
         label="Title (required)"
         value={values.title}
