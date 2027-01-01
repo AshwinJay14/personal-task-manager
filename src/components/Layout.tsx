@@ -24,7 +24,9 @@ export function Layout() {
     <>
       <header className="site-header">
         <nav className="site-nav" aria-label="Main">
-          <Link to="/">Personal Task Manager</Link>
+          <Link to="/" className="site-name">
+            Personal Task Manager
+          </Link>
           {session ? (
             <>
               <Link to="/tasks">Tasks</Link>
