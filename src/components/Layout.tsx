@@ -25,12 +25,14 @@ export function Layout() {
       <header className="site-header">
         <nav className="site-nav" aria-label="Main">
           <Link to="/">Personal Task Manager</Link>
-          <Link to="/tasks">Tasks</Link>
-          <Link to="/tasks/new">Add task</Link>
           {session ? (
-            <Button variant="secondary" onClick={handleLogout}>
-              Log out
-            </Button>
+            <>
+              <Link to="/tasks">Tasks</Link>
+              <Link to="/tasks/new">Add task</Link>
+              <Button variant="secondary" onClick={handleLogout}>
+                Log out
+              </Button>
+            </>
           ) : (
             <Link to="/login">Log in</Link>
           )}
