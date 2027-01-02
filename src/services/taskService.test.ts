@@ -1,26 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Task, TaskFormValues } from '../types/task'
-
-const tasks: Task[] = [
-  {
-    id: 'task-1',
-    title: 'Pay phone bill',
-    description: '',
-    category: 'Finance',
-    priority: 'high',
-    status: 'todo',
-    dueDate: '2099-01-10',
-  },
-  {
-    id: 'task-2',
-    title: 'Call a friend',
-    description: '',
-    category: 'Personal',
-    priority: 'low',
-    status: 'done',
-    dueDate: '2099-01-12',
-  },
-]
+import { sampleTasks as tasks } from '../test/sampleTasks'
+import type { TaskFormValues } from '../types/task'
 
 const newValues: TaskFormValues = {
   title: 'Book dentist',
